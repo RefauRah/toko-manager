@@ -95,10 +95,10 @@ export default function LaporanPage() {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={exportToExcel}
-            className="flex items-center space-x-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition"
+            className="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap"
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span>Export Excel</span>
@@ -106,7 +106,7 @@ export default function LaporanPage() {
 
           <button
             onClick={() => window.print()}
-            className="flex items-center space-x-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-sm transition"
+            className="flex-1 sm:flex-none flex items-center justify-center space-x-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap"
           >
             <Printer className="w-4 h-4" />
             <span>Cetak PDF</span>
@@ -115,7 +115,7 @@ export default function LaporanPage() {
       </div>
 
       {/* Range Filter Buttons */}
-      <div className="flex items-center space-x-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm text-xs font-semibold no-print">
+      <div className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm text-xs font-semibold no-print">
         {[
           { id: "today", label: "Hari Ini" },
           { id: "7days", label: "7 Hari Terakhir" },
@@ -125,7 +125,7 @@ export default function LaporanPage() {
           <button
             key={r.id}
             onClick={() => setRange(r.id)}
-            className={`px-3 py-1.5 rounded-xl transition ${
+            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-xl transition whitespace-nowrap text-center ${
               range === r.id
                 ? "bg-indigo-600 text-white shadow-sm font-bold"
                 : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
@@ -137,7 +137,7 @@ export default function LaporanPage() {
       </div>
 
       {/* Main Income Statement Document */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-6 max-w-4xl mx-auto">
+      <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-8 shadow-sm space-y-6 max-w-4xl mx-auto">
         {/* Document Header */}
         <div className="text-center border-b border-slate-200 pb-5">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
@@ -155,46 +155,46 @@ export default function LaporanPage() {
         <div className="space-y-4 text-xs">
           {/* Section 1: Revenue */}
           <div>
-            <div className="flex justify-between py-2 border-b border-slate-100 font-extrabold text-slate-900 text-sm">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-slate-100 font-extrabold text-slate-900 text-xs sm:text-sm">
               <span>1. PENDAPATAN PENJUALAN TOKO</span>
-              <span className="text-emerald-600">{formatRupiah(s.totalRevenue)}</span>
+              <span className="text-emerald-600 shrink-0">{formatRupiah(s.totalRevenue)}</span>
             </div>
-            <p className="text-[11px] text-slate-400 py-1 pl-4">
+            <p className="text-[11px] text-slate-400 py-1 sm:pl-4">
               Total dari {s.transactionCount} transaksi kasir
             </p>
           </div>
 
           {/* Section 2: HPP Modal */}
           <div>
-            <div className="flex justify-between py-2 border-b border-slate-100 font-extrabold text-slate-900 text-sm">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-slate-100 font-extrabold text-slate-900 text-xs sm:text-sm">
               <span>2. HARGA POKOK PENJUALAN (MODAL BELANJA BARANG)</span>
-              <span className="text-slate-700">({formatRupiah(s.totalModalHPP)})</span>
+              <span className="text-slate-700 shrink-0">({formatRupiah(s.totalModalHPP)})</span>
             </div>
-            <p className="text-[11px] text-slate-400 py-1 pl-4">
+            <p className="text-[11px] text-slate-400 py-1 sm:pl-4">
               Modal belanja barang yang terjual pada periode ini
             </p>
           </div>
 
           {/* Subtotal: Gross Profit */}
-          <div className="bg-slate-50 p-3 rounded-xl flex justify-between font-extrabold text-slate-900 text-sm border border-slate-200">
+          <div className="bg-slate-50 p-3 rounded-xl flex flex-col sm:flex-row sm:justify-between gap-1 font-extrabold text-slate-900 text-xs sm:text-sm border border-slate-200">
             <span>LABA KOTOR USAHA</span>
-            <span className="text-indigo-600">{formatRupiah(s.grossProfit)}</span>
+            <span className="text-indigo-600 shrink-0">{formatRupiah(s.grossProfit)}</span>
           </div>
 
           {/* Section 3: Operational Expenses */}
           <div className="pt-2">
-            <div className="flex justify-between py-2 border-b border-slate-100 font-extrabold text-slate-900 text-sm">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-slate-100 font-extrabold text-slate-900 text-xs sm:text-sm">
               <span>3. BEBAN OPERASIONAL HARIAN / BULANAN</span>
-              <span className="text-rose-600">({formatRupiah(s.totalOperationalExpenses)})</span>
+              <span className="text-rose-600 shrink-0">({formatRupiah(s.totalOperationalExpenses)})</span>
             </div>
-            <div className="py-2 pl-4 space-y-1.5 text-slate-600">
+            <div className="py-2 pl-2 sm:pl-4 space-y-1.5 text-slate-600">
               {Object.keys(data?.expensesByCategory || {}).length === 0 ? (
                 <p className="text-[11px] text-slate-400">Tidak ada beban operasional tercatat</p>
               ) : (
                 Object.entries(data?.expensesByCategory || {}).map(([cat, amt]: any) => (
-                  <div key={cat} className="flex justify-between text-xs">
-                    <span>• {cat}</span>
-                    <span>{formatRupiah(amt)}</span>
+                  <div key={cat} className="flex justify-between gap-2 text-xs">
+                    <span className="truncate">• {cat}</span>
+                    <span className="shrink-0">{formatRupiah(amt)}</span>
                   </div>
                 ))
               )}
@@ -203,24 +203,24 @@ export default function LaporanPage() {
 
           {/* Section 4: Employee Salaries */}
           <div>
-            <div className="flex justify-between py-2 border-b border-slate-100 font-extrabold text-slate-900 text-sm">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-b border-slate-100 font-extrabold text-slate-900 text-xs sm:text-sm">
               <span>4. BEBAN GAJI & UANG LEMBUR KARYAWAN</span>
-              <span className="text-rose-600">({formatRupiah(s.totalSalaries)})</span>
+              <span className="text-rose-600 shrink-0">({formatRupiah(s.totalSalaries)})</span>
             </div>
-            <p className="text-[11px] text-slate-400 py-1 pl-4">
+            <p className="text-[11px] text-slate-400 py-1 sm:pl-4">
               Total gaji pokok & lembur yang telah dibayarkan
             </p>
           </div>
 
           {/* Total Expenses */}
-          <div className="flex justify-between py-2 border-t border-slate-200 font-bold text-slate-600">
+          <div className="flex flex-col sm:flex-row sm:justify-between gap-1 py-2 border-t border-slate-200 font-bold text-slate-600">
             <span>TOTAL BEBAN USAHA (OPERASIONAL + GAJI)</span>
-            <span className="text-rose-600">{formatRupiah(s.totalAllExpenses)}</span>
+            <span className="text-rose-600 shrink-0">{formatRupiah(s.totalAllExpenses)}</span>
           </div>
 
           {/* Grand Net Profit Final Card */}
           <div
-            className={`p-5 rounded-2xl border-2 flex items-center justify-between text-white shadow-lg ${
+            className={`p-5 rounded-2xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white shadow-lg ${
               s.isProfitable
                 ? "bg-gradient-to-r from-emerald-600 to-teal-700 border-emerald-500"
                 : "bg-gradient-to-r from-rose-600 to-red-700 border-rose-500"
@@ -230,15 +230,15 @@ export default function LaporanPage() {
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-100">
                 LABA BERSIH AKHIR (NET PROFIT)
               </span>
-              <h3 className="text-2xl font-black mt-1">{formatRupiah(s.netProfit)}</h3>
+              <h3 className="text-xl sm:text-2xl font-black mt-1">{formatRupiah(s.netProfit)}</h3>
               <p className="text-xs text-emerald-100 mt-0.5">
                 Margin Bersih: {s.profitMargin}%
               </p>
             </div>
 
-            <div className="text-right">
+            <div className="sm:text-right">
               <span
-                className={`text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm ${
+                className={`inline-block text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm ${
                   s.isProfitable ? "bg-white text-emerald-700" : "bg-white text-rose-700"
                 }`}
               >

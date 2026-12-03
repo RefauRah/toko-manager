@@ -137,9 +137,9 @@ export default function AdminAnnouncementsPage() {
           <div className="divide-y divide-slate-800 text-xs">
             {announcements.map((a) => (
               <div key={a.id} className="py-3 space-y-1">
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap justify-between items-center gap-2">
                   <h4 className="font-bold text-amber-400">{a.title}</h4>
-                  <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase">
+                  <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded uppercase shrink-0">
                     Target: {a.target}
                   </span>
                 </div>

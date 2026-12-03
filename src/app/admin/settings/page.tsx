@@ -124,7 +124,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl transition shadow-md flex items-center space-x-2 disabled:opacity-50"
+            className="w-full sm:w-auto px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl transition shadow-md flex items-center justify-center space-x-2 disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
             <span>{loading ? "Menyimpan..." : "Simpan Rekening Bank"}</span>

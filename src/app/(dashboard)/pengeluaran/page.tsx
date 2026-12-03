@@ -87,7 +87,7 @@ export default function PengeluaranPage() {
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center justify-center space-x-2 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition"
+          className="w-full sm:w-auto flex items-center justify-center space-x-2 px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>Catat Biaya Baru</span>
@@ -142,8 +142,42 @@ export default function PengeluaranPage() {
         </div>
       </div>
 
-      {/* Expenses Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Mobile Expenses Cards */}
+      <div className="md:hidden space-y-3">
+        {expenses.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs shadow-sm">
+            Belum ada catatan pengeluaran
+          </div>
+        ) : (
+          expenses.map((e) => (
+            <div
+              key={e.id}
+              className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5 text-xs"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-bold text-slate-800">{e.description}</p>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    {formatDateIndo(e.expense_date)} • {e.creator_name || "Owner"}
+                  </p>
+                </div>
+                <span className="font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] shrink-0">
+                  {e.category_name || "Lain-lain"}
+                </span>
+              </div>
+              <div className="pt-2 border-t border-slate-100 flex justify-between items-center">
+                <span className="text-[11px] text-slate-400">Nominal Biaya</span>
+                <span className="font-black text-sm text-rose-600">
+                  {formatRupiah(e.amount)}
+                </span>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Expenses Table (Desktop / Tablet) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -193,7 +227,7 @@ export default function PengeluaranPage() {
       {/* Add Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="font-extrabold text-base text-slate-900">
                 Catat Pengeluaran Baru

@@ -36,6 +36,7 @@ export default function PosPage() {
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
   const [completedTrx, setCompletedTrx] = useState<any>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [mobileTab, setMobileTab] = useState<"products" | "cart">("products");
 
   useEffect(() => {
     fetchProducts();
@@ -162,14 +163,48 @@ export default function PosPage() {
     }
   }
 
+  const totalCartItems = cart.reduce((sum, i) => sum + i.quantity, 0);
+
   return (
-    <div className="flex flex-col lg:flex-row gap-6 h-[calc(100vh-6.5rem)]">
+    <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 lg:h-[calc(100vh-6.5rem)] pb-20 lg:pb-0">
+      {/* Mobile Tab Switcher */}
+      <div className="lg:hidden grid grid-cols-2 gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm shrink-0">
+        <button
+          type="button"
+          onClick={() => setMobileTab("products")}
+          className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition ${
+            mobileTab === "products"
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          <Package className="w-4 h-4" />
+          <span>Katalog Produk</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab("cart")}
+          className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center space-x-1.5 transition ${
+            mobileTab === "cart"
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          <ShoppingCart className="w-4 h-4" />
+          <span>Keranjang ({totalCartItems})</span>
+        </button>
+      </div>
+
       {/* Left Column: Product Catalog */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm overflow-hidden">
+      <div
+        className={`${
+          mobileTab === "products" ? "flex" : "hidden lg:flex"
+        } flex-1 flex-col min-w-0 bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm overflow-hidden`}
+      >
         {/* Search & Category Filter */}
         <div className="flex flex-col sm:flex-row gap-3 mb-4 shrink-0">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Cari nama produk atau SKU barcode..."
@@ -179,7 +214,7 @@ export default function PosPage() {
             />
           </div>
 
-          <div className="flex items-center space-x-1 overflow-x-auto pb-1 sm:pb-0 shrink-0">
+          <div className="flex items-center space-x-1 overflow-x-auto pb-1 sm:pb-0 sm:max-w-xs md:max-w-sm shrink-0">
             <button
               onClick={() => setSelectedCat("")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
@@ -207,21 +242,21 @@ export default function PosPage() {
         </div>
 
         {/* Product Grid */}
-        <div className="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 pr-1">
+        <div className="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3 pr-0.5 sm:pr-1">
           {products.map((p) => {
             const isOutOfStock = p.stock_quantity <= 0;
             return (
               <div
                 key={p.id}
                 onClick={() => !isOutOfStock && addToCart(p)}
-                className={`p-3.5 rounded-xl border text-left flex flex-col justify-between transition cursor-pointer select-none ${
+                className={`p-3 sm:p-3.5 rounded-xl border text-left flex flex-col justify-between transition cursor-pointer select-none ${
                   isOutOfStock
                     ? "opacity-50 bg-slate-50 border-slate-200 cursor-not-allowed"
                     : "bg-white hover:border-indigo-400 hover:shadow-md border-slate-200"
                 }`}
               >
                 <div>
-                  <span className="text-[10px] text-slate-400 font-medium block mb-1">
+                  <span className="text-[10px] text-slate-400 font-medium block mb-1 truncate">
                     {p.category_name || "Umum"}
                   </span>
                   <h4 className="font-bold text-xs text-slate-800 leading-snug line-clamp-2">
@@ -229,9 +264,9 @@ export default function PosPage() {
                   </h4>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100">
-                  <div>
-                    <span className="text-xs font-extrabold text-indigo-600 block">
+                <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100 gap-1">
+                  <div className="min-w-0">
+                    <span className="text-xs font-extrabold text-indigo-600 block truncate">
                       {formatRupiah(p.selling_price)}
                     </span>
                     <span
@@ -244,7 +279,10 @@ export default function PosPage() {
                   </div>
 
                   {!isOutOfStock && (
-                    <button className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition">
+                    <button
+                      type="button"
+                      className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shrink-0"
+                    >
                       <Plus className="w-4 h-4" />
                     </button>
                   )}
@@ -256,24 +294,28 @@ export default function PosPage() {
       </div>
 
       {/* Right Column: Active Cart & Total */}
-      <div className="w-full lg:w-96 bg-white rounded-2xl border border-slate-200 flex flex-col shadow-sm shrink-0">
+      <div
+        className={`${
+          mobileTab === "cart" ? "flex" : "hidden lg:flex"
+        } w-full lg:w-96 bg-white rounded-2xl border border-slate-200 flex-col shadow-sm shrink-0 min-h-[420px] lg:min-h-0`}
+      >
         <div className="p-4 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <ShoppingCart className="w-5 h-5 text-indigo-600" />
             <h3 className="font-bold text-sm text-slate-900">Keranjang Kasir</h3>
           </div>
           <span className="text-xs bg-indigo-50 text-indigo-700 font-bold px-2 py-0.5 rounded-full">
-            {cart.reduce((sum, i) => sum + i.quantity, 0)} item
+            {totalCartItems} item
           </span>
         </div>
 
         {/* Cart items list */}
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {cart.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-slate-400 text-xs">
+            <div className="h-full min-h-[200px] flex flex-col items-center justify-center text-slate-400 text-xs text-center">
               <Package className="w-8 h-8 mb-2 opacity-40" />
               <p>Keranjang masih kosong</p>
-              <p className="text-[11px] text-slate-300">Pilih produk di sebelah kiri</p>
+              <p className="text-[11px] text-slate-300">Pilih produk di katalog untuk mulai</p>
             </div>
           ) : (
             cart.map((item) => (
@@ -351,10 +393,30 @@ export default function PosPage() {
         </div>
       </div>
 
+      {/* Mobile Floating Cart Bar when browsing products */}
+      {mobileTab === "products" && cart.length > 0 && (
+        <div className="lg:hidden fixed bottom-4 left-4 right-4 z-30 no-print">
+          <button
+            type="button"
+            onClick={() => setMobileTab("cart")}
+            className="w-full flex items-center justify-between px-4 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl shadow-xl shadow-indigo-900/20 text-xs font-bold transition"
+          >
+            <div className="flex items-center space-x-2">
+              <ShoppingCart className="w-4 h-4" />
+              <span>{totalCartItems} Item di Keranjang</span>
+            </div>
+            <div className="flex items-center space-x-1.5">
+              <span className="font-extrabold">{formatRupiah(finalTotal)}</span>
+              <span className="bg-white/20 px-2 py-0.5 rounded-lg text-[10px]">Bayar →</span>
+            </div>
+          </button>
+        </div>
+      )}
+
       {/* Checkout Modal */}
       {showCheckoutModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="font-extrabold text-base text-slate-900">
                 Penyelesaian Pembayaran
@@ -415,13 +477,13 @@ export default function PosPage() {
               />
 
               {/* Quick Cash Buttons */}
-              <div className="flex gap-2 mt-2">
+              <div className="flex flex-wrap gap-2 mt-2">
                 {[finalTotal, 50000, 100000, 200000].map((amt, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setPaidAmount(amt)}
-                    className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 rounded-lg"
+                    className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700 rounded-lg"
                   >
                     {idx === 0 ? "Uang Pas" : formatRupiah(amt)}
                   </button>
@@ -451,7 +513,7 @@ export default function PosPage() {
       {/* Completed Transaction & Receipt Modal */}
       {completedTrx && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center space-y-4">
+          <div className="bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 text-center space-y-4">
             <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>

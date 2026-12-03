@@ -84,7 +84,7 @@ export default function LanggananPage() {
         </p>
 
         {/* Current status banner */}
-        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs mt-3">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-4 py-1.5 rounded-2xl sm:rounded-full bg-white border border-slate-200 shadow-sm text-xs mt-3">
           <span className="text-slate-500">Status Paket Anda Saat Ini:</span>
           <span className="font-extrabold text-indigo-600 uppercase">
             {currentTier}
@@ -163,7 +163,7 @@ export default function LanggananPage() {
               : "border-indigo-600"
           }`}
         >
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-md">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-md whitespace-nowrap">
             🔥 Paling Populer & Terlaris
           </div>
 
@@ -291,7 +291,7 @@ export default function LanggananPage() {
       </div>
 
       {/* Payment & Bank Transfer Section */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-bold text-slate-900">
             Instruksi Pembayaran & Konfirmasi Transfer
@@ -378,7 +378,7 @@ export default function LanggananPage() {
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition disabled:opacity-50"
+              className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition disabled:opacity-50"
             >
               {loading ? "Mengirim Konfirmasi..." : "Kirim Bukti Pembayaran"}
             </button>
@@ -388,13 +388,13 @@ export default function LanggananPage() {
 
       {/* Payment History */}
       {data?.payments?.length > 0 && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
           <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
             Riwayat Konfirmasi Pembayaran Anda
           </h3>
           <div className="divide-y divide-slate-100 text-xs">
             {data.payments.map((p: any) => (
-              <div key={p.id} className="py-2.5 flex items-center justify-between">
+              <div key={p.id} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <span className="font-bold text-slate-800 uppercase">
                     Paket {p.tier} ({formatRupiah(p.amount)})

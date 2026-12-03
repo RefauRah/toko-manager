@@ -76,7 +76,7 @@ export default function DashboardPage() {
       {/* Top Header & Range Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             Dashboard Keuangan Toko
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -85,7 +85,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Range Buttons */}
-        <div className="flex items-center space-x-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm text-xs font-semibold">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-1 bg-white p-1 rounded-xl border border-slate-200 shadow-sm text-xs font-semibold w-full sm:w-auto">
           {[
             { id: "today", label: "Hari Ini" },
             { id: "7days", label: "7 Hari" },
@@ -95,7 +95,7 @@ export default function DashboardPage() {
             <button
               key={r.id}
               onClick={() => setRange(r.id)}
-              className={`px-3 py-1.5 rounded-lg transition ${
+              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg transition whitespace-nowrap text-center ${
                 range === r.id
                   ? "bg-indigo-600 text-white shadow-sm"
                   : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
@@ -108,54 +108,54 @@ export default function DashboardPage() {
       </div>
 
       {/* Quick Action Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <Link
           href="/pos"
           className="flex items-center justify-between p-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl shadow-sm shadow-indigo-100 transition group"
         >
-          <div className="flex items-center space-x-2.5">
-            <ShoppingCart className="w-5 h-5 text-indigo-200" />
-            <span className="font-bold text-xs">Buka Kasir (POS)</span>
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <ShoppingCart className="w-5 h-5 text-indigo-200 shrink-0" />
+            <span className="font-bold text-xs truncate">Buka Kasir (POS)</span>
           </div>
-          <ArrowRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition" />
+          <ArrowRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition shrink-0" />
         </Link>
 
         <Link
           href="/produk"
           className="flex items-center justify-between p-3.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm transition text-slate-700 group"
         >
-          <div className="flex items-center space-x-2.5">
-            <Package className="w-5 h-5 text-slate-500" />
-            <span className="font-bold text-xs">Kelola Stok & Modal</span>
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <Package className="w-5 h-5 text-slate-500 shrink-0" />
+            <span className="font-bold text-xs truncate">Kelola Stok & Modal</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
+          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition shrink-0" />
         </Link>
 
         <Link
           href="/pengeluaran"
           className="flex items-center justify-between p-3.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm transition text-slate-700 group"
         >
-          <div className="flex items-center space-x-2.5">
-            <Wallet className="w-5 h-5 text-slate-500" />
-            <span className="font-bold text-xs">Catat Pengeluaran</span>
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <Wallet className="w-5 h-5 text-slate-500 shrink-0" />
+            <span className="font-bold text-xs truncate">Catat Pengeluaran</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
+          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition shrink-0" />
         </Link>
 
         <Link
           href="/laporan"
           className="flex items-center justify-between p-3.5 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm transition text-slate-700 group"
         >
-          <div className="flex items-center space-x-2.5">
-            <DollarSign className="w-5 h-5 text-emerald-600" />
-            <span className="font-bold text-xs">Rekap Laba Rugi</span>
+          <div className="flex items-center space-x-2.5 min-w-0">
+            <DollarSign className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span className="font-bold text-xs truncate">Rekap Laba Rugi</span>
           </div>
-          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
+          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition shrink-0" />
         </Link>
       </div>
 
       {/* Main Metric Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {/* Card 1: Pendapatan */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
@@ -218,12 +218,12 @@ export default function DashboardPage() {
               : "bg-gradient-to-br from-rose-500 to-red-600 text-white border-rose-400"
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-100">
               Laba Bersih Toko
             </span>
             <span
-              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+              className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap ${
                 summary.isProfitable
                   ? "bg-white text-emerald-700 shadow-sm"
                   : "bg-white text-rose-700 shadow-sm"
@@ -264,15 +264,15 @@ export default function DashboardPage() {
           ) : (
             <div className="divide-y divide-slate-100">
               {data?.lowStockProducts?.map((p: any) => (
-                <div key={p.id} className="py-2.5 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold text-slate-800">{p.name}</p>
+                <div key={p.id} className="py-2.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-800 truncate">{p.name}</p>
                     <p className="text-[11px] text-slate-400">
                       Harga Jual: {formatRupiah(p.selling_price)}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <span className="text-xs font-extrabold px-2 py-0.5 rounded bg-rose-100 text-rose-700">
+                  <div className="text-right shrink-0">
+                    <span className="text-xs font-extrabold px-2 py-0.5 rounded bg-rose-100 text-rose-700 whitespace-nowrap">
                       Sisa {p.stock_quantity} unit
                     </span>
                     <p className="text-[10px] text-slate-400 mt-0.5">
@@ -306,19 +306,19 @@ export default function DashboardPage() {
           ) : (
             <div className="divide-y divide-slate-100">
               {data?.topProducts?.map((item: any, idx: number) => (
-                <div key={idx} className="py-2.5 flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold flex items-center justify-center">
+                <div key={idx} className="py-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center space-x-3 min-w-0">
+                    <span className="w-6 h-6 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
-                    <div>
-                      <p className="text-xs font-bold text-slate-800">{item.product_name}</p>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-800 truncate">{item.product_name}</p>
                       <p className="text-[11px] text-slate-400">
                         {item.total_sold} unit terjual
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <p className="text-xs font-bold text-slate-800">
                       {formatRupiah(item.total_sales)}
                     </p>

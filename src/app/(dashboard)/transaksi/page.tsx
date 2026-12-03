@@ -49,8 +49,54 @@ export default function TransaksiPage() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Mobile Cards */}
+      <div className="md:hidden space-y-3">
+        {transactions.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs shadow-sm">
+            Belum ada riwayat transaksi
+          </div>
+        ) : (
+          transactions.map((t) => (
+            <div
+              key={t.id}
+              className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5 text-xs"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-mono font-bold text-indigo-600 truncate">
+                    {t.invoice_number}
+                  </p>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    {formatDateTimeIndo(t.created_at)}
+                  </p>
+                </div>
+                <span className="capitalize px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[10px] shrink-0">
+                  {t.payment_method}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div>
+                  <span className="text-[11px] text-slate-400 block">
+                    Kasir: {t.cashier_name || "Kasir"}
+                  </span>
+                  {Number(t.discount_amount) > 0 && (
+                    <span className="text-[11px] text-slate-400">
+                      Diskon: {formatRupiah(t.discount_amount)}
+                    </span>
+                  )}
+                </div>
+                <span className="font-extrabold text-sm text-slate-900">
+                  {formatRupiah(t.final_amount)}
+                </span>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Table (Desktop / Tablet) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>

@@ -93,7 +93,7 @@ export default function AbsensiPage() {
 
         <button
           onClick={() => setShowModal(true)}
-          className="flex items-center space-x-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition"
+          className="w-full sm:w-auto flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           <span>Input Absensi Hari Ini</span>
@@ -101,8 +101,8 @@ export default function AbsensiPage() {
       </div>
 
       {/* Date Picker Filter */}
-      <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
-        <div className="flex items-center space-x-2">
+      <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <CalendarCheck className="w-4 h-4 text-slate-500" />
           <span className="text-xs font-bold text-slate-700">Pilih Tanggal:</span>
           <input
@@ -118,8 +118,55 @@ export default function AbsensiPage() {
         </span>
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Mobile Cards */}
+      <div className="md:hidden space-y-3">
+        {attendance.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs shadow-sm">
+            Belum ada data absensi pada tanggal ini. Klik &quot;Input Absensi Hari Ini&quot;.
+          </div>
+        ) : (
+          attendance.map((a) => (
+            <div
+              key={a.id}
+              className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5 text-xs"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-bold text-slate-800">{a.employee_name}</p>
+                  <p className="text-[11px] text-slate-500">{a.position}</p>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700">
+                  {a.status}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center">
+                <div>
+                  <span className="text-[10px] text-slate-400 block">Masuk</span>
+                  <span className="font-mono font-semibold text-slate-700">{a.check_in || "-"}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-400 block">Pulang</span>
+                  <span className="font-mono font-semibold text-slate-700">{a.check_out || "-"}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-400 block">Lembur</span>
+                  <span className="font-bold text-indigo-600">
+                    {a.overtime_hours > 0 ? `+${a.overtime_hours} jam` : "-"}
+                  </span>
+                </div>
+              </div>
+              {a.notes && (
+                <p className="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                  Catatan: {a.notes}
+                </p>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Table (Desktop / Tablet) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -173,7 +220,7 @@ export default function AbsensiPage() {
       {/* Input Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="font-extrabold text-base text-slate-900">
                 Input Absensi & Lembur
@@ -202,7 +249,7 @@ export default function AbsensiPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Tanggal
@@ -232,7 +279,7 @@ export default function AbsensiPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Jam Masuk

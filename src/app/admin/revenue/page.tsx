@@ -86,12 +86,40 @@ export default function AdminRevenuePage() {
       </div>
 
       {/* Confirmed Payments Table */}
-      <div className="bg-slate-900 rounded-2xl border border-slate-800 p-6 shadow-sm space-y-4">
+      <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 sm:p-6 shadow-sm space-y-4">
         <h3 className="font-bold text-sm text-white">
           Riwayat Pembayaran Berhasil Masuk (Revenue History)
         </h3>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Cards */}
+        <div className="md:hidden space-y-3">
+          {data?.confirmedPayments?.length === 0 ? (
+            <p className="py-6 text-center text-slate-500 text-xs">
+              Belum ada riwayat pembayaran yang disetujui
+            </p>
+          ) : (
+            data?.confirmedPayments?.map((p: any) => (
+              <div
+                key={p.id}
+                className="p-3.5 bg-slate-800/50 rounded-xl border border-slate-800 space-y-2 text-xs text-slate-300"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-white truncate">{p.store_name}</span>
+                  <span className="uppercase text-amber-400 font-bold shrink-0">{p.tier}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-slate-400">
+                    {p.period_start} s/d {p.period_end}
+                  </span>
+                  <span className="font-black text-emerald-400">{formatRupiah(p.amount)}</span>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-800/60 border-b border-slate-800 text-slate-400 uppercase tracking-wider font-semibold text-[11px]">

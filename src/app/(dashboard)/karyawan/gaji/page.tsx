@@ -89,11 +89,11 @@ export default function GajiPage() {
         </div>
 
         {/* Month Selector */}
-        <div className="flex items-center space-x-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm text-xs">
+        <div className="flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm text-xs w-full sm:w-auto">
           <select
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 font-bold bg-white focus:outline-none"
+            className="flex-1 sm:flex-none px-3 py-1.5 rounded-xl border border-slate-200 font-bold bg-white focus:outline-none"
           >
             {monthNames.map((m, idx) => (
               <option key={idx + 1} value={idx + 1}>
@@ -104,7 +104,7 @@ export default function GajiPage() {
           <select
             value={year}
             onChange={(e) => setYear(Number(e.target.value))}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 font-bold bg-white focus:outline-none"
+            className="flex-1 sm:flex-none px-3 py-1.5 rounded-xl border border-slate-200 font-bold bg-white focus:outline-none"
           >
             {[2025, 2026, 2027].map((y) => (
               <option key={y} value={y}>
@@ -115,8 +115,82 @@ export default function GajiPage() {
         </div>
       </div>
 
-      {/* Payroll Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Mobile Payroll Cards */}
+      <div className="md:hidden space-y-3">
+        {payrollList.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs shadow-sm">
+            Belum ada data karyawan. Tambahkan karyawan terlebih dahulu.
+          </div>
+        ) : (
+          payrollList.map((p) => {
+            const isPaid = p.status === "paid";
+            return (
+              <div
+                key={p.employee_id}
+                className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-slate-800 text-sm">{p.employee_name}</p>
+                    <p className="text-[11px] text-slate-500">{p.employee_position}</p>
+                  </div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                      isPaid ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"
+                    }`}
+                  >
+                    {isPaid ? "Lunas" : "Pending"}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                  <div>
+                    <span className="text-[10px] text-slate-400 block">Gaji Pokok</span>
+                    <span className="font-semibold text-slate-700">{formatRupiah(p.base_salary)}</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-slate-400 block">
+                      Lembur ({p.total_ot_hours || 0} jam)
+                    </span>
+                    <span className="font-semibold text-emerald-600">
+                      +{formatRupiah(p.overtime_pay)}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] text-slate-400 block">Total Gaji Bersih</span>
+                    <span className="font-black text-sm text-indigo-600">
+                      {formatRupiah(p.total_salary)}
+                    </span>
+                  </div>
+                  {!isPaid ? (
+                    <button
+                      onClick={() => handlePaySalary(p)}
+                      disabled={loading}
+                      className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs shadow-sm transition"
+                    >
+                      Bayar Gaji
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setSelectedSlip(p)}
+                      className="flex items-center space-x-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs transition"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                      <span>Slip Gaji</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Payroll Table (Desktop / Tablet) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -201,7 +275,7 @@ export default function GajiPage() {
       {/* Slip Gaji Modal */}
       {selectedSlip && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4 text-xs font-mono">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4 text-xs font-mono">
             <div className="flex items-center justify-between border-b pb-3 no-print">
               <h3 className="font-bold text-sm text-slate-900 font-sans">
                 Slip Gaji Resmi Karyawan

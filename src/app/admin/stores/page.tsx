@@ -117,8 +117,96 @@ export default function AdminStoresPage() {
         </select>
       </div>
 
-      {/* Table */}
-      <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
+      {/* Mobile Store Cards */}
+      <div className="md:hidden space-y-3">
+        {stores.length === 0 ? (
+          <div className="bg-slate-900 rounded-2xl border border-slate-800 p-8 text-center text-slate-500 text-xs">
+            Tidak ada toko client ditemukan
+          </div>
+        ) : (
+          stores.map((st) => (
+            <div
+              key={st.id}
+              className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3 text-xs text-slate-300"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-bold text-white text-sm truncate">{st.name}</p>
+                  <p className="text-[11px] text-slate-400 truncate">
+                    {st.owner_name} • <span className="font-mono">{st.owner_email}</span>
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span
+                    className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
+                      st.subscription_tier === "enterprise"
+                        ? "bg-purple-500/20 text-purple-400 border border-purple-500/30"
+                        : st.subscription_tier === "pro"
+                        ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                        : "bg-slate-800 text-slate-400 border border-slate-700"
+                    }`}
+                  >
+                    {st.subscription_tier}
+                  </span>
+                  {st.is_suspended ? (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                      Suspended
+                    </span>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      Aktif
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                <div>
+                  <span className="text-[10px] text-slate-500 block">Produk</span>
+                  <span className="font-bold text-slate-200">{st.products_count} item</span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-500 block">Transaksi</span>
+                  <span className="font-bold text-slate-200">{st.transactions_count} trx</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 pt-2 border-t border-slate-800">
+                <button
+                  onClick={() => setSelectedStore(st)}
+                  className="flex-1 py-2 bg-slate-800 hover:bg-slate-700 text-amber-400 rounded-xl font-bold flex items-center justify-center space-x-1.5 transition"
+                >
+                  <Edit2 className="w-3.5 h-3.5" />
+                  <span>Ubah Tier</span>
+                </button>
+                <button
+                  onClick={() => handleToggleSuspend(st.id, Boolean(st.is_suspended))}
+                  className={`flex-1 py-2 rounded-xl font-bold flex items-center justify-center space-x-1.5 transition ${
+                    st.is_suspended
+                      ? "bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30"
+                      : "bg-rose-500/20 text-rose-400 hover:bg-rose-500/30"
+                  }`}
+                >
+                  {st.is_suspended ? (
+                    <>
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>Aktifkan</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShieldAlert className="w-3.5 h-3.5" />
+                      <span>Suspend</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Table (Desktop / Tablet) */}
+      <div className="hidden md:block bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -218,7 +306,7 @@ export default function AdminStoresPage() {
       {/* Manual Tier Change Modal */}
       {selectedStore && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-800 space-y-4 text-white">
+          <div className="bg-slate-900 rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-800 space-y-4 text-white">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <h3 className="font-bold text-sm text-white">Ubah Tier Toko Manual</h3>

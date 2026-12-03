@@ -185,13 +185,13 @@ export default function ProdukPage() {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => {
               setCategoryError(null);
               setShowCategoryModal(true);
             }}
-            className="flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold shadow-sm transition"
+            className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-3.5 py-2.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap"
           >
             <Tags className="w-4 h-4 text-indigo-600" />
             <span>Kelola Kategori</span>
@@ -202,7 +202,7 @@ export default function ProdukPage() {
               setErrorMsg(null);
               setShowAddModal(true);
             }}
-            className="flex items-center justify-center space-x-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition"
+            className="flex-1 sm:flex-none flex items-center justify-center space-x-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-sm transition whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Produk Baru</span>
@@ -237,8 +237,82 @@ export default function ProdukPage() {
         </select>
       </div>
 
-      {/* Products Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      {/* Mobile Product Cards */}
+      <div className="md:hidden space-y-3">
+        {products.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-400 text-xs shadow-sm">
+            Belum ada produk yang cocok dengan pencarian
+          </div>
+        ) : (
+          products.map((p) => {
+            const modal = Number(p.purchase_price || 0);
+            const jual = Number(p.selling_price || 0);
+            const marginRp = jual - modal;
+            const marginPct = modal > 0 ? ((marginRp / modal) * 100).toFixed(0) : 0;
+            const isLow = p.stock_quantity <= p.min_stock_alert;
+
+            return (
+              <div
+                key={p.id}
+                className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3 text-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-bold text-slate-900 text-sm truncate">{p.name}</p>
+                    <p className="text-[11px] text-slate-400 font-mono">
+                      {p.category_name || "Umum"} • {p.sku || "Tanpa SKU"}
+                    </p>
+                  </div>
+                  <span
+                    className={`font-black px-2.5 py-0.5 rounded-full text-[11px] shrink-0 ${
+                      isLow ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"
+                    }`}
+                  >
+                    Stok: {p.stock_quantity}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100">
+                  <div>
+                    <span className="text-[10px] text-slate-400 block">Modal</span>
+                    <span className="font-semibold text-slate-700">{formatRupiah(modal)}</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-slate-400 block">Harga Jual</span>
+                    <span className="font-bold text-indigo-600">{formatRupiah(jual)}</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-slate-400 block">Margin</span>
+                    <span className="font-bold text-emerald-600">
+                      +{formatRupiah(marginRp)} ({marginPct}%)
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                  <button
+                    onClick={() => setShowStockModal(p)}
+                    className="flex-1 py-2 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 rounded-xl font-bold flex items-center justify-center space-x-1.5 transition"
+                  >
+                    <ArrowUpDown className="w-3.5 h-3.5" />
+                    <span>Sesuaikan Stok</span>
+                  </button>
+                  <button
+                    onClick={() => handleDeleteProduct(p.id)}
+                    title="Hapus / Nonaktifkan"
+                    className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 rounded-xl transition"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Products Table (Desktop / Tablet) */}
+      <div className="hidden md:block bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -331,7 +405,7 @@ export default function ProdukPage() {
       {/* Add Product Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="font-extrabold text-base text-slate-900">
                 Tambah Produk & Modal Baru
@@ -362,7 +436,7 @@ export default function ProdukPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     SKU / Barcode (Opsional)
@@ -407,7 +481,7 @@ export default function ProdukPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Harga Modal / Beli (Rp) *
@@ -436,7 +510,7 @@ export default function ProdukPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Stok Awal
@@ -478,7 +552,7 @@ export default function ProdukPage() {
       {/* Stock Adjustment Modal */}
       {showStockModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
                 <h3 className="font-extrabold text-sm text-slate-900">
@@ -536,7 +610,7 @@ export default function ProdukPage() {
       {/* Category Management Modal */}
       {showCategoryModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b pb-3">
               <div className="flex items-center space-x-2">
                 <Tags className="w-5 h-5 text-indigo-600" />
